@@ -8,9 +8,3 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo ok
-  smoke:
-    runs-on: ubuntu-latest
-    steps:
-      - run: gh api "repos/${{ github.repository }}/statuses/${{ github.event.pull_request.head.sha }}" -f state=success -f context=platform-smoke
-        env:
-          GH_TOKEN: ${{ github.token }}
